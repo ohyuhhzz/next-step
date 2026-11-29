@@ -60,7 +60,7 @@ details p{margin:.65em 0 0;font-size:1.08rem;line-height:1.55}
 footer{padding:36px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:1.08rem;line-height:1.55}
 .tog{font:inherit;font-size:1rem;background:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--ink);cursor:pointer}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:22px 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:22px 0;clear:both}
 .stat{border-left:6px solid var(--sun);padding:4px 0 4px 16px}
 .stat b{display:block;font-family:var(--head);font-size:2.5rem;line-height:1}
 .stat span{display:block;margin-top:6px;font-size:1.1rem;line-height:1.45;color:var(--muted)}
@@ -70,9 +70,24 @@ nav a{margin-left:0}
 .hero h1{font-size:clamp(2.1rem,5.5vw,3.5rem);max-width:22ch}
 .res h3{grid-column:1/-1;margin:20px 0 0;font-size:1.3rem}
 section h2{margin-bottom:.6em}
-.standalone-img{display:block;max-width:100%;max-height:440px;width:auto;height:auto;margin:24px auto 0;border-radius:16px}
-.standalone-img.pair{margin:0 auto;max-height:360px}
-.card-img{display:block;width:100%;height:180px;object-fit:cover;border-radius:12px;margin-bottom:14px}
+
+/* Editorial standalone image orientations */
+.wrap-right{float:right;width:min(340px,42%);margin:4px 0 18px 26px;border-radius:18px;height:auto}
+.split-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:center;margin-top:28px}
+.split-row.reverse .split-media{order:-1}
+.split-media{display:block;width:100%;max-height:360px;object-fit:contain;border-radius:18px}
+.stagger-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start;margin-top:26px}
+.stagger-a{display:block;width:100%;max-height:340px;object-fit:contain;border-radius:18px}
+.stagger-b{display:block;width:100%;max-height:340px;object-fit:contain;border-radius:18px;margin-top:32px}
+.aside-copy{font-size:1.12rem;line-height:1.6;color:var(--muted)}
+.aside-copy strong{color:var(--ink)}
+
+@media (max-width:720px){
+  .wrap-right{float:none;width:100%;max-width:380px;margin:16px auto 20px;display:block}
+  .split-row,.stagger-pair{grid-template-columns:1fr}
+  .split-row.reverse .split-media{order:0}
+  .stagger-b{margin-top:0}
+}
 @media (max-width:560px){body{font-size:18px}.hero p.lead{font-size:1.25rem}section{padding:40px 0}.hero{padding:24px 0 40px}}
 </style>
 </head>
@@ -140,7 +155,9 @@ section h2{margin-bottom:.6em}
 
 <section id="focus">
   <h2>Three Addictions We Focus on</h2>
+  <img class="wrap-right" src="Screenshot%202026-11-25%20100114.png" alt="Graphic reading Get Off Your Phone by Darius Foroux">
   <p>Addiction means you keep doing something even though it’s hurting you, and stopping feels really hard. It isn’t only drugs and alcohol. These three show up most in teen life.</p>
+  <p>Constant alerts, endless feeds, and comparison cycles pull attention away from sleep, schoolwork, and face-to-face connection before teens even realize a habit has taken hold.</p>
   <div class="stats">
     <div class="stat"><b>16.8%</b><span>of Americans over 12 struggle with addiction to alcohol or drugs alone</span></div>
     <div class="stat"><b>20.8%</b><span>of high school students vaped in 2019, up from 1.5% in 2011 (Meehan et al.)</span></div>
@@ -151,7 +168,6 @@ section h2{margin-bottom:.6em}
       <p>Bright designs and fun flavors are chosen to attract young people, whose brains are still developing.</p>
       <ul><li><strong>Short term:</strong> a slight buzz and a social experience with friends</li><li><strong>Long term:</strong> lung problems, constant cravings, and a lot of money spent</li></ul></div>
     <div class="card big"><span class="tag">Electronics</span>
-      <img class="card-img" src="Screenshot%202026-11-25%20100114.png" alt="Graphic reading Get Off Your Phone by Darius Foroux">
       <p>Apps are built to keep you looking. Feeds show you more of what you already liked, so it’s hard to stop.</p>
       <ul><li><strong>Short term:</strong> small dopamine hits that make you want to keep scrolling</li><li><strong>Long term:</strong> eye strain and feeling more distant from people in real life</li></ul></div>
     <div class="card big"><span class="tag">Social validation</span>
@@ -168,7 +184,14 @@ section h2{margin-bottom:.6em}
     <div class="card"><h3>It’s designed to hook you</h3><p>Colorful packaging, flavors, flashing signs, and loud sounds on devices are built to catch the attention of young people, whose brains are still developing.</p></div>
     <div class="card"><h3>It can happen to anyone</h3><p>Younger people can get hooked faster, but no age group is safe. It is not a sign of weakness.</p></div>
   </div>
-  <img class="standalone-img" src="Screenshot%202026-11-25%20100058.png" alt="Common Addiction Triggers: Trauma, Peer Pressure, No Support System, Mental Health, Unhealthy Coping Mechanisms, and Prolonged Stress">
+  <div class="split-row">
+    <div class="aside-copy">
+      <h3>What sits underneath the habit</h3>
+      <p>Most habits don’t start in a vacuum. Stress, isolation, or emotional pain can make quick relief feel tempting—especially when everyday pressures pile up.</p>
+      <p><strong>Spotting the trigger early</strong> makes it easier to reach for healthier support instead of numbing out.</p>
+    </div>
+    <img class="split-media" src="Screenshot%202026-11-25%20100058.png" alt="Common Addiction Triggers: Trauma, Peer Pressure, No Support System, Mental Health, Unhealthy Coping Mechanisms, and Prolonged Stress">
+  </div>
 </section>
 
 <section id="withdrawal">
@@ -178,9 +201,9 @@ section h2{margin-bottom:.6em}
     <div class="card"><h3>In the body</h3><ul><li>Sweating and chills</li><li>Nausea</li><li>Changes in heart rate</li></ul></div>
     <div class="card"><h3>In mood and focus (nicotine)</h3><ul><li>Anger, anxiety, or depression</li><li>Strong cravings</li><li>Trouble concentrating</li><li>Impatience, restlessness, and trouble sleeping</li></ul></div>
   </div>
-  <div class="grid">
-    <img class="standalone-img pair" src="Screenshot%202026-11-25%20100020.png" alt="Illustration of a person with head in hands surrounded by icons representing screens, gaming, substances, and stress">
-    <img class="standalone-img pair" src="Screenshot%202026-11-25%20100408.png" alt="Person sitting with head down beside pills and a syringe">
+  <div class="stagger-pair">
+    <img class="stagger-a" src="Screenshot%202026-11-25%20100020.png" alt="Illustration of a person with head in hands surrounded by icons representing screens, gaming, substances, and stress">
+    <img class="stagger-b" src="Screenshot%202026-11-25%20100408.png" alt="Person sitting with head down beside pills and a syringe">
   </div>
   <p class="note">Preventing addiction is easier than quitting, but quitting is possible. A doctor, school nurse, or the <a href="https://teen.smokefree.gov" target="_blank" rel="noopener">Smokefree Teen</a> tools can help you plan it.</p>
 </section>
@@ -193,14 +216,18 @@ section h2{margin-bottom:.6em}
     <div class="card"><h3>Offer better options</h3><p>In the famous “Rat Park” experiment, animals with richer surroundings and company steered away from drugs. For people, that means real alternatives like teen centers, reading clubs, recreational sports leagues, art, volunteering, and friends to be around.</p></div>
     <div class="card"><h3>Talk about it openly</h3><p>School assemblies, faith communities, and one-on-one conversations with resources on hand all help. Talk about addiction as something many people struggle with, not as one person’s flaw.</p></div>
   </div>
-  <img class="standalone-img" src="Screenshot%202026-11-25%20100130.png" alt="Willett comic showing people painting lightbulbs at easels">
-  <h3 style="margin-top:28px">Small things to try this week</h3>
-  <div class="card"><ul>
-    <li>Turn off notifications for one app that pulls you in.</li>
-    <li>Pick one hour a day without your phone, and do something with a friend instead.</li>
-    <li>Tell one person you trust what you’re noticing. That’s it for step one.</li>
-    <li>If you vape, text or call a helpline below. You can ask a question without committing to anything.</li>
-  </ul></div>
+  <div class="split-row">
+    <div>
+      <h3 style="margin-top:0">Small things to try this week</h3>
+      <div class="card"><ul>
+        <li>Turn off notifications for one app that pulls you in.</li>
+        <li>Pick one hour a day without your phone, and do something with a friend instead.</li>
+        <li>Tell one person you trust what you’re noticing. That’s it for step one.</li>
+        <li>If you vape, text or call a helpline below. You can ask a question without committing to anything.</li>
+      </ul></div>
+    </div>
+    <img class="split-media" src="Screenshot%202026-11-25%20100130.png" alt="Willett comic showing people painting lightbulbs at easels">
+  </div>
 </section>
 
 <section id="friend">
@@ -233,7 +260,14 @@ section h2{margin-bottom:.6em}
       </ul>
     </div>
   </div>
-  <img class="standalone-img" src="Screenshot%202026-11-25%20100328.png" alt="Silhouette of one person reaching down to help another climb a rocky slope">
+  <div class="split-row reverse">
+    <div class="aside-copy">
+      <h3>Showing up without burning out</h3>
+      <p>Helping someone you care about doesn’t mean carrying the whole weight yourself. Encouraging connection with a counselor, family member, or helpline gives them real backup.</p>
+      <p><strong>Care and boundaries work together:</strong> you can stay supportive while still protecting your own mental health.</p>
+    </div>
+    <img class="split-media" src="Screenshot%202026-11-25%20100328.png" alt="Silhouette of one person reaching down to help another climb a rocky slope">
+  </div>
 </section>
 
 <section id="find">
