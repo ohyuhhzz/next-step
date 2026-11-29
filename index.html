@@ -71,22 +71,22 @@ nav a{margin-left:0}
 .res h3{grid-column:1/-1;margin:20px 0 0;font-size:1.3rem}
 section h2{margin-bottom:.6em}
 
-/* Editorial standalone image orientations */
-.wrap-right{float:right;width:min(340px,42%);margin:4px 0 18px 26px;border-radius:18px;height:auto}
-.split-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:center;margin-top:28px}
-.split-row.reverse .split-media{order:-1}
+/* Balanced asymmetrical standalone image orientations */
+.wrap-left{float:left;width:min(340px,42%);margin:4px 26px 18px 0;border-radius:18px;height:auto}
+.split-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:28px}
+.split-row.media-left .split-media{order:-1}
 .split-media{display:block;width:100%;max-height:360px;object-fit:contain;border-radius:18px}
 .stagger-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start;margin-top:26px}
-.stagger-a{display:block;width:100%;max-height:340px;object-fit:contain;border-radius:18px}
-.stagger-b{display:block;width:100%;max-height:340px;object-fit:contain;border-radius:18px;margin-top:32px}
+.stagger-left{display:block;width:100%;max-height:340px;object-fit:contain;border-radius:18px}
+.stagger-right{display:block;width:100%;max-height:340px;object-fit:contain;border-radius:18px;margin-top:36px}
 .aside-copy{font-size:1.12rem;line-height:1.6;color:var(--muted)}
 .aside-copy strong{color:var(--ink)}
 
 @media (max-width:720px){
-  .wrap-right{float:none;width:100%;max-width:380px;margin:16px auto 20px;display:block}
+  .wrap-left{float:none;width:100%;max-width:380px;margin:16px auto 20px;display:block}
   .split-row,.stagger-pair{grid-template-columns:1fr}
-  .split-row.reverse .split-media{order:0}
-  .stagger-b{margin-top:0}
+  .split-row.media-left .split-media{order:0}
+  .stagger-right{margin-top:0}
 }
 @media (max-width:560px){body{font-size:18px}.hero p.lead{font-size:1.25rem}section{padding:40px 0}.hero{padding:24px 0 40px}}
 </style>
@@ -155,7 +155,7 @@ section h2{margin-bottom:.6em}
 
 <section id="focus">
   <h2>Three Addictions We Focus on</h2>
-  <img class="wrap-right" src="Screenshot%202026-11-25%20100114.png" alt="Graphic reading Get Off Your Phone by Darius Foroux">
+  <img class="wrap-left" src="Screenshot%202026-11-25%20100114.png" alt="Graphic reading Get Off Your Phone by Darius Foroux">
   <p>Addiction means you keep doing something even though it’s hurting you, and stopping feels really hard. It isn’t only drugs and alcohol. These three show up most in teen life.</p>
   <p>Constant alerts, endless feeds, and comparison cycles pull attention away from sleep, schoolwork, and face-to-face connection before teens even realize a habit has taken hold.</p>
   <div class="stats">
@@ -202,8 +202,8 @@ section h2{margin-bottom:.6em}
     <div class="card"><h3>In mood and focus (nicotine)</h3><ul><li>Anger, anxiety, or depression</li><li>Strong cravings</li><li>Trouble concentrating</li><li>Impatience, restlessness, and trouble sleeping</li></ul></div>
   </div>
   <div class="stagger-pair">
-    <img class="stagger-a" src="Screenshot%202026-11-25%20100020.png" alt="Illustration of a person with head in hands surrounded by icons representing screens, gaming, substances, and stress">
-    <img class="stagger-b" src="Screenshot%202026-11-25%20100408.png" alt="Person sitting with head down beside pills and a syringe">
+    <img class="stagger-left" src="Screenshot%202026-11-25%20100020.png" alt="Illustration of a person with head in hands surrounded by icons representing screens, gaming, substances, and stress">
+    <img class="stagger-right" src="Screenshot%202026-11-25%20100408.png" alt="Person sitting with head down beside pills and a syringe">
   </div>
   <p class="note">Preventing addiction is easier than quitting, but quitting is possible. A doctor, school nurse, or the <a href="https://teen.smokefree.gov" target="_blank" rel="noopener">Smokefree Teen</a> tools can help you plan it.</p>
 </section>
@@ -216,7 +216,7 @@ section h2{margin-bottom:.6em}
     <div class="card"><h3>Offer better options</h3><p>In the famous “Rat Park” experiment, animals with richer surroundings and company steered away from drugs. For people, that means real alternatives like teen centers, reading clubs, recreational sports leagues, art, volunteering, and friends to be around.</p></div>
     <div class="card"><h3>Talk about it openly</h3><p>School assemblies, faith communities, and one-on-one conversations with resources on hand all help. Talk about addiction as something many people struggle with, not as one person’s flaw.</p></div>
   </div>
-  <div class="split-row">
+  <div class="split-row media-left">
     <div>
       <h3 style="margin-top:0">Small things to try this week</h3>
       <div class="card"><ul>
@@ -260,7 +260,7 @@ section h2{margin-bottom:.6em}
       </ul>
     </div>
   </div>
-  <div class="split-row reverse">
+  <div class="split-row">
     <div class="aside-copy">
       <h3>Showing up without burning out</h3>
       <p>Helping someone you care about doesn’t mean carrying the whole weight yourself. Encouraging connection with a counselor, family member, or helpline gives them real backup.</p>
