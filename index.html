@@ -88,19 +88,21 @@ section h2{margin-bottom:.6em}
 /* Balanced asymmetrical standalone image orientations */
 .wrap-left{float:left;width:min(340px,42%);margin:4px 26px 18px 0;border-radius:18px;height:auto}
 .split-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:28px}
-.split-row.media-left .split-media{order:-1}
 .split-media{display:block;width:100%;max-height:360px;object-fit:contain;border-radius:18px}
-.stagger-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start;margin-top:26px}
-.stagger-left{display:block;width:100%;max-height:340px;object-fit:contain;border-radius:18px}
-.stagger-right{display:block;width:100%;max-height:340px;object-fit:contain;border-radius:18px;margin-top:36px}
+
+/* Same-height paired images without altering natural width proportions */
+.same-height-pair{display:flex;justify-content:center;align-items:flex-start;gap:28px;flex-wrap:wrap;margin-top:28px}
+.same-height-pair img{display:block;height:310px;width:auto;max-width:100%;border-radius:18px}
+.same-height-pair img.offset-down{margin-top:32px}
+
 .aside-copy{font-size:1.12rem;line-height:1.6;color:var(--muted);border-left:4px solid var(--ember);padding-left:18px}
 .aside-copy strong{color:var(--ink)}
 
 @media (max-width:720px){
   .wrap-left{float:none;width:100%;max-width:380px;margin:16px auto 20px;display:block}
-  .split-row,.stagger-pair,.grid-2x2,.res-2x2{grid-template-columns:1fr}
-  .split-row.media-left .split-media{order:0}
-  .stagger-right{margin-top:0}
+  .split-row,.grid-2x2,.res-2x2{grid-template-columns:1fr}
+  .same-height-pair img{height:auto;width:100%;max-width:420px}
+  .same-height-pair img.offset-down{margin-top:0}
 }
 @media (max-width:560px){body{font-size:18px}.hero p.lead{font-size:1.25rem}section{padding:40px 0}.hero{padding:24px 0 40px}}
 </style>
@@ -198,13 +200,9 @@ section h2{margin-bottom:.6em}
     <div class="card accent-sky"><h3>It’s designed to hook you</h3><p>Colorful packaging, flavors, flashing signs, and loud sounds on devices are built to catch the attention of young people, whose brains are still developing.</p></div>
     <div class="card accent-teal"><h3>It can happen to anyone</h3><p>Younger people can get hooked faster, but no age group is safe. It is not a sign of weakness.</p></div>
   </div>
-  <div class="split-row">
-    <div class="aside-copy">
-      <h3>What sits underneath the habit</h3>
-      <p>Most habits don’t start in a vacuum. Stress, isolation, or emotional pain can make quick relief feel tempting—especially when everyday pressures pile up.</p>
-      <p><strong>Spotting the trigger early</strong> makes it easier to reach for healthier support instead of numbing out.</p>
-    </div>
-    <img class="split-media" src="Screenshot%202026-11-25%20100058.png" alt="Common Addiction Triggers: Trauma, Peer Pressure, No Support System, Mental Health, Unhealthy Coping Mechanisms, and Prolonged Stress">
+  <div class="same-height-pair">
+    <img src="Screenshot%202026-11-25%20100130.png" alt="Willett comic showing multiple people painting the exact same lightbulb image at easels">
+    <img class="offset-down" src="Screenshot%202026-11-25%20100058.png" alt="Common Addiction Triggers: Trauma, Peer Pressure, No Support System, Mental Health, Unhealthy Coping Mechanisms, and Prolonged Stress">
   </div>
 </section>
 
@@ -215,9 +213,9 @@ section h2{margin-bottom:.6em}
     <div class="card accent-ember"><h3>In the body</h3><ul><li>Sweating and chills</li><li>Nausea</li><li>Changes in heart rate</li></ul></div>
     <div class="card accent-sky"><h3>In mood and focus (nicotine)</h3><ul><li>Anger, anxiety, or depression</li><li>Strong cravings</li><li>Trouble concentrating</li><li>Impatience, restlessness, and trouble sleeping</li></ul></div>
   </div>
-  <div class="stagger-pair">
-    <img class="stagger-left" src="Screenshot%202026-11-25%20100020.png" alt="Illustration of a person with head in hands surrounded by icons representing screens, gaming, substances, and stress">
-    <img class="stagger-right" src="Screenshot%202026-11-25%20100408.png" alt="Person sitting with head down beside pills and a syringe">
+  <div class="same-height-pair">
+    <img src="Screenshot%202026-11-25%20100020.png" alt="Illustration of a person with head in hands surrounded by icons representing screens, gaming, substances, and stress">
+    <img class="offset-down" src="Screenshot%202026-11-25%20100408.png" alt="Person sitting with head down beside pills and a syringe">
   </div>
   <p class="note">Preventing addiction is easier than quitting, but quitting is possible. A doctor, school nurse, or the <a href="https://teen.smokefree.gov" target="_blank" rel="noopener">Smokefree Teen</a> tools can help you plan it.</p>
 </section>
@@ -230,18 +228,13 @@ section h2{margin-bottom:.6em}
     <div class="card accent-sun"><h3>Offer better options</h3><p>In the famous “Rat Park” experiment, animals with richer surroundings and company steered away from drugs. For people, that means real alternatives like teen centers, reading clubs, recreational sports leagues, art, volunteering, and friends to be around.</p></div>
     <div class="card accent-teal"><h3>Talk about it openly</h3><p>School assemblies, faith communities, and one-on-one conversations with resources on hand all help. Talk about addiction as something many people struggle with, not as one person’s flaw.</p></div>
   </div>
-  <div class="split-row media-left">
-    <div>
-      <h3 style="margin-top:0">Small things to try this week</h3>
-      <div class="card accent-sun"><ul>
-        <li>Turn off notifications for one app that pulls you in.</li>
-        <li>Pick one hour a day without your phone, and do something with a friend instead.</li>
-        <li>Tell one person you trust what you’re noticing. That’s it for step one.</li>
-        <li>If you vape, text or call a helpline below. You can ask a question without committing to anything.</li>
-      </ul></div>
-    </div>
-    <img class="split-media" src="Screenshot%202026-11-25%20100130.png" alt="Willett comic showing people painting lightbulbs at easels">
-  </div>
+  <h3 style="margin-top:28px">Small things to try this week</h3>
+  <div class="card accent-sun"><ul>
+    <li>Turn off notifications for one app that pulls you in.</li>
+    <li>Pick one hour a day without your phone, and do something with a friend instead.</li>
+    <li>Tell one person you trust what you’re noticing. That’s it for step one.</li>
+    <li>If you vape, text or call a helpline below. You can ask a question without committing to anything.</li>
+  </ul></div>
 </section>
 
 <section id="friend">
