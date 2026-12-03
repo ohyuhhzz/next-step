@@ -54,13 +54,16 @@ section{padding:56px 0;border-top:1px solid var(--line)}
 .card.big{border-radius:28px 28px 28px 6px}
 .card ul{padding-left:1.1em;margin:0}
 .card li{margin-bottom:.45em}
-.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:20px}
-.res a.item{display:block;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--sky);border-radius:16px;padding:16px 18px;text-decoration:none;color:var(--ink)}
-.res a.item:nth-of-type(3n+2){border-left-color:var(--ember)}
-.res a.item:nth-of-type(3n+3){border-left-color:var(--sun)}
-.res a.item:hover{border-color:var(--ember)}
-.res a.item strong{display:block;color:var(--sky);font-size:1.15rem}
-.res a.item span{display:block;margin-top:4px;font-size:1.08rem;line-height:1.45;color:var(--muted)}
+.res-group{margin-top:26px}
+.res-group h3{margin:0 0 12px;font-size:1.3rem;color:var(--ember)}
+.res-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.res-2x2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+a.item{display:block;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--sky);border-radius:16px;padding:16px 18px;text-decoration:none;color:var(--ink)}
+a.item:nth-child(3n+2){border-left-color:var(--ember)}
+a.item:nth-child(3n+3){border-left-color:var(--sun)}
+a.item:hover{border-color:var(--ember)}
+a.item strong{display:block;color:var(--sky);font-size:1.15rem}
+a.item span{display:block;margin-top:4px;font-size:1.08rem;line-height:1.45;color:var(--muted)}
 details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px}
 summary{cursor:pointer;font-weight:700;font-size:1.12rem}
 details p{margin:.65em 0 0;font-size:1.08rem;line-height:1.55}
@@ -80,7 +83,6 @@ footer{padding:36px 0 48px;border-top:3px solid var(--sun);color:var(--muted);fo
 nav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
 nav a{margin-left:0}
 .hero h1{font-size:clamp(2.1rem,5.5vw,3.5rem);max-width:22ch}
-.res h3{grid-column:1/-1;margin:20px 0 0;font-size:1.3rem;color:var(--ember)}
 section h2{margin-bottom:.6em}
 
 /* Balanced asymmetrical standalone image orientations */
@@ -96,7 +98,7 @@ section h2{margin-bottom:.6em}
 
 @media (max-width:720px){
   .wrap-left{float:none;width:100%;max-width:380px;margin:16px auto 20px;display:block}
-  .split-row,.stagger-pair,.grid-2x2{grid-template-columns:1fr}
+  .split-row,.stagger-pair,.grid-2x2,.res-2x2{grid-template-columns:1fr}
   .split-row.media-left .split-media{order:0}
   .stagger-right{margin-top:0}
 }
@@ -285,30 +287,54 @@ section h2{margin-bottom:.6em}
 <section id="find">
   <h2>Find Free and Low-Cost Support</h2>
   <p>These are trusted organizations. Most services are free or low cost, and many take insurance, including Medicaid. Phone numbers are tappable on your phone.</p>
-  <div class="res">
-<h3>Talk to someone now</h3>
-<a class="item" href="tel:18007154225"><strong>Georgia Crisis and Access Line</strong><span>1-800-715-4225. Free, 24/7 mental health and substance use help in Georgia.</span></a>
-<a class="item" href="https://988lifeline.org" target="_blank" rel="noopener"><strong>988 Lifeline</strong><span>Call, text, or chat for mental health or crisis support.</span></a>
-<a class="item" href="https://www.thetrevorproject.org" target="_blank" rel="noopener"><strong>The Trevor Project</strong><span>Crisis support for LGBTQ+ young people. Call 1-866-488-7386 or text START to 678-678.</span></a>
-<a class="item" href="https://www.nami.org/help" target="_blank" rel="noopener"><strong>NAMI HelpLine</strong><span>Call 1-800-950-6264 for mental health information and referrals.</span></a>
-<h3>Quit vaping and nicotine</h3>
-<a class="item" href="https://teen.smokefree.gov" target="_blank" rel="noopener"><strong>Smokefree Teen</strong><span>Free tools and texting support for quitting vaping and smoking.</span></a>
-<a class="item" href="https://truthinitiative.org/thisisquitting" target="_blank" rel="noopener"><strong>This Is Quitting</strong><span>Free, anonymous text program for teens and young adults who want to quit vaping.</span></a>
-<a class="item" href="tel:18007848669"><strong>1-800-QUIT-NOW</strong><span>Free quitline that connects you with a coach in your state.</span></a>
-<a class="item" href="https://nida.nih.gov" target="_blank" rel="noopener"><strong>NIDA for Teens</strong><span>Science-based facts from the National Institute on Drug Abuse.</span></a>
-<h3>Screens and social media</h3>
-<a class="item" href="https://www.psychiatry.org/patients-families/technology-addictions-social-media-and-more/what-is-technology-addiction" target="_blank" rel="noopener"><strong>American Psychiatric Association</strong><span>What technology addiction is and when to get help.</span></a>
-<a class="item" href="https://www.commonsensemedia.org" target="_blank" rel="noopener"><strong>Common Sense Media</strong><span>Guides on screen time, social media, and healthy tech habits.</span></a>
-<a class="item" href="https://support.apple.com/guide/iphone/get-started-with-screen-time-iph3a98b4d57/ios" target="_blank" rel="noopener"><strong>Built-in screen tools</strong><span>iPhone has Screen Time. Android has Digital Wellbeing in Settings. Set app limits and quiet hours.</span></a>
-<h3>Find treatment and peer support</h3>
-<a class="item" href="https://findtreatment.gov" target="_blank" rel="noopener"><strong>FindTreatment.gov</strong><span>Search treatment facilities by location. Run by SAMHSA.</span></a>
-<a class="item" href="https://www.smartrecovery.org" target="_blank" rel="noopener"><strong>SMART Recovery</strong><span>Free skills-based peer meetings, online and in person.</span></a>
-<a class="item" href="https://www.aa.org" target="_blank" rel="noopener"><strong>Alcoholics Anonymous</strong><span>Peer support meetings. Look for young people’s meetings.</span></a>
-<a class="item" href="https://www.na.org" target="_blank" rel="noopener"><strong>Narcotics Anonymous</strong><span>Peer support for people recovering from drug use.</span></a>
-<h3>For families and friends</h3>
-<a class="item" href="https://drugfree.org" target="_blank" rel="noopener"><strong>Partnership to End Addiction</strong><span>Guidance and a helpline for parents and families.</span></a>
-<a class="item" href="https://al-anon.org/for-alateen/" target="_blank" rel="noopener"><strong>Alateen</strong><span>Support for teens affected by someone else’s drinking.</span></a>
+
+  <div class="res-group">
+    <h3>Talk to someone now</h3>
+    <div class="res-2x2">
+      <a class="item" href="tel:18007154225"><strong>Georgia Crisis and Access Line</strong><span>1-800-715-4225. Free, 24/7 mental health and substance use help in Georgia.</span></a>
+      <a class="item" href="https://988lifeline.org" target="_blank" rel="noopener"><strong>988 Lifeline</strong><span>Call, text, or chat for mental health or crisis support.</span></a>
+      <a class="item" href="https://www.thetrevorproject.org" target="_blank" rel="noopener"><strong>The Trevor Project</strong><span>Crisis support for LGBTQ+ young people. Call 1-866-488-7386 or text START to 678-678.</span></a>
+      <a class="item" href="https://www.nami.org/help" target="_blank" rel="noopener"><strong>NAMI HelpLine</strong><span>Call 1-800-950-6264 for mental health information and referrals.</span></a>
+    </div>
   </div>
+
+  <div class="res-group">
+    <h3>Quit vaping and nicotine</h3>
+    <div class="res-2x2">
+      <a class="item" href="https://teen.smokefree.gov" target="_blank" rel="noopener"><strong>Smokefree Teen</strong><span>Free tools and texting support for quitting vaping and smoking.</span></a>
+      <a class="item" href="https://truthinitiative.org/thisisquitting" target="_blank" rel="noopener"><strong>This Is Quitting</strong><span>Free, anonymous text program for teens and young adults who want to quit vaping.</span></a>
+      <a class="item" href="tel:18007848669"><strong>1-800-QUIT-NOW</strong><span>Free quitline that connects you with a coach in your state.</span></a>
+      <a class="item" href="https://nida.nih.gov" target="_blank" rel="noopener"><strong>NIDA for Teens</strong><span>Science-based facts from the National Institute on Drug Abuse.</span></a>
+    </div>
+  </div>
+
+  <div class="res-group">
+    <h3>Screens and social media</h3>
+    <div class="res-list">
+      <a class="item" href="https://www.psychiatry.org/patients-families/technology-addictions-social-media-and-more/what-is-technology-addiction" target="_blank" rel="noopener"><strong>American Psychiatric Association</strong><span>What technology addiction is and when to get help.</span></a>
+      <a class="item" href="https://www.commonsensemedia.org" target="_blank" rel="noopener"><strong>Common Sense Media</strong><span>Guides on screen time, social media, and healthy tech habits.</span></a>
+      <a class="item" href="https://support.apple.com/guide/iphone/get-started-with-screen-time-iph3a98b4d57/ios" target="_blank" rel="noopener"><strong>Built-in screen tools</strong><span>iPhone has Screen Time. Android has Digital Wellbeing in Settings. Set app limits and quiet hours.</span></a>
+    </div>
+  </div>
+
+  <div class="res-group">
+    <h3>Find treatment and peer support</h3>
+    <div class="res-2x2">
+      <a class="item" href="https://findtreatment.gov" target="_blank" rel="noopener"><strong>FindTreatment.gov</strong><span>Search treatment facilities by location. Run by SAMHSA.</span></a>
+      <a class="item" href="https://www.smartrecovery.org" target="_blank" rel="noopener"><strong>SMART Recovery</strong><span>Free skills-based peer meetings, online and in person.</span></a>
+      <a class="item" href="https://www.aa.org" target="_blank" rel="noopener"><strong>Alcoholics Anonymous</strong><span>Peer support meetings. Look for young people’s meetings.</span></a>
+      <a class="item" href="https://www.na.org" target="_blank" rel="noopener"><strong>Narcotics Anonymous</strong><span>Peer support for people recovering from drug use.</span></a>
+    </div>
+  </div>
+
+  <div class="res-group">
+    <h3>For families and friends</h3>
+    <div class="res-2x2">
+      <a class="item" href="https://drugfree.org" target="_blank" rel="noopener"><strong>Partnership to End Addiction</strong><span>Guidance and a helpline for parents and families.</span></a>
+      <a class="item" href="https://al-anon.org/for-alateen/" target="_blank" rel="noopener"><strong>Alateen</strong><span>Support for teens affected by someone else’s drinking.</span></a>
+    </div>
+  </div>
+
   <p class="note">Also ask your school counselor, school nurse, or doctor about local programs.</p>
 </section>
 
